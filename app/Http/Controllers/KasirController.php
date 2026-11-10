@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\DB;
 
 class KasirController extends Controller
 {
+
+    /**
+    * Menampilkan halaman kasir dengan daftar produk yang tersedia.
+    *
+    * @return \Illuminate\View\View
+    */
     public function index()
     {
         // Hanya tampilkan produk yang stoknya ada
@@ -16,6 +22,12 @@ class KasirController extends Controller
         return view('kasir.index', compact('produk'));
     }
 
+    /**
+    * Menyimpan transaksi baru.
+    *
+    * @param \Illuminate\Http\Request $request
+    * @return \Illuminate\Http\RedirectResponse
+    */
     public function store(Request $request)
     {
         // Data dari Alpine.js dikirim berupa String JSON, kita ubah jadi Array
