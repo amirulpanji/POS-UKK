@@ -1,47 +1,63 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+    <!-- Latar belakang gelap polos tanpa ornamen -->
+    <div class="min-h-screen flex flex-col items-center justify-center bg-gray-900 font-mono py-12 px-4">
+        
+        <!-- Header / Logo Sederhana ala forum lama -->
+        <div class="mb-6 text-center">
+            <h1 class="text-2xl font-bold text-emerald-600 tracking-wider">POS_MARKET</h1>
+            <p class="text-xs text-gray-500 mt-1">secure vendor gateway</p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <!-- Box Form Login -->
+        <div class="max-w-md w-full bg-gray-800 border border-gray-700 p-6">
+            
+            <x-auth-session-status class="mb-4 text-emerald-500 text-sm" :status="session('status')" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+                <!-- Input Email/Username -->
+                <div>
+                    <label for="email" class="block text-sm text-gray-300 mb-1">Email / Username</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                        class="w-full bg-gray-900 border border-gray-600 text-gray-200 px-3 py-2 rounded-none focus:outline-none focus:border-emerald-600 focus:ring-0">
+                    <x-input-error :messages="$errors->get('email')" class="mt-1 text-red-500 text-xs" />
+                </div>
+
+                <!-- Input Password -->
+                <div>
+                    <label for="password" class="block text-sm text-gray-300 mb-1">Password</label>
+                    <input id="password" type="password" name="password" required
+                        class="w-full bg-gray-900 border border-gray-600 text-gray-200 px-3 py-2 rounded-none focus:outline-none focus:border-emerald-600 focus:ring-0">
+                    <x-input-error :messages="$errors->get('password')" class="mt-1 text-red-500 text-xs" />
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between pt-2">
+                    <label class="flex items-center text-sm text-gray-400 cursor-pointer">
+                        <input type="checkbox" name="remember" class="bg-gray-900 border-gray-600 text-emerald-600 rounded-none focus:ring-emerald-600 cursor-pointer">
+                        <span class="ml-2">Remember me</span>
+                    </label>
+
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}" class="text-xs text-gray-500 hover:text-emerald-500 underline">
+                            Forgot password?
+                        </a>
+                    @endif
+                </div>
+
+                <!-- Tombol Submit Datar & Kaku -->
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-700 text-gray-100 font-bold py-2 px-4 border border-emerald-600 rounded-none transition-colors">
+                        LOG IN
+                    </button>
+                </div>
+            </form>
         </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
+        
+        <!-- Footer Info -->
+        <div class="mt-8 text-xs text-gray-600">
+            <p>Use PGP encryption for sensitive communications.</p>
         </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+    </div>
 </x-guest-layout>

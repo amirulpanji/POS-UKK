@@ -1,25 +1,58 @@
 <x-app-layout>
-    <!-- Pastikan script Alpine.js dari CDN sudah ada di layout utama -->
-    <div class="p-6" x-data="kasirApp()">
+    <!-- Background utama pekat & Font Monospace, Data Alpine tetap jalan -->
+    <div class="min-h-screen bg-gray-900 font-mono text-gray-300 p-6" x-data="kasirApp()">
         
-        <h2 class="text-2xl font-bold mb-4">Kasir POS</h2>
+        <!-- Header Sederhana -->
+        <div class="flex justify-between items-end border-b border-gray-700 pb-2 mb-6">
+            <h2 class="text-xl font-bold text-emerald-600 uppercase tracking-wider">
+                [ Terminal Kasir POS ]
+            </h2>
+            <div class="text-xs text-gray-500">SYSTEM_TIME: {{ \Carbon\Carbon::now()->format('H:i:s') }}</div>
+        </div>
 
         @if(session('success'))
-            <div class="bg-green-500 text-white p-3 rounded mb-4">{{ session('success') }}</div>
+            <div class="bg-emerald-900 border border-emerald-600 text-emerald-400 p-3 mb-6 rounded-none text-sm">
+                > SYSTEM_MSG: {{ session('success') }}
+            </div>
         @endif
 
-        <div class="grid grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
             <!-- Sisi Kiri: Daftar Produk -->
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="font-bold mb-2">Pilih Produk</h3>
-                <ul>
+            <div class="bg-gray-800 border border-gray-700 p-5 rounded-none h-fit">
+                <h3 class="font-bold text-gray-400 mb-4 border-b border-gray-700 pb-2 uppercase text-sm">
+                    Katalog Produk
+                </h3>
+                
+                <ul class="space-y-2">
                     @foreach($produk as $p)
-                    <li class="flex justify-between items-center border-b py-2">
-                        <span>{{ $p->nama_produk }} (Stok: {{ $p->stok }}) - Rp {{ $p->harga }}</span>
+                    <li class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gray-900 border border-gray-700 p-3 hover:border-gray-500 transition-colors gap-3">
+                        
+                        <!-- Wrapper Gambar & Teks -->
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <!-- Area Thumbnail Gambar -->
+                            <div class="flex-shrink-0">
+                                @if($p->gambar)
+                                    <img src="{{ asset('storage/' . $p->gambar) }}" alt="img" class="w-10 h-10 object-cover border border-gray-600 grayscale hover:grayscale-0 transition-all cursor-crosshair">
+                                @else
+                                    <div class="w-10 h-10 border border-dashed border-gray-600 flex items-center justify-center text-[8px] text-gray-500">[NULL]</div>
+                                @endif
+                            </div>
+
+                            <!-- Area Teks Detail -->
+                            <div class="mb-1 sm:mb-0">
+                                <div class="font-bold text-gray-200 text-sm">> {{ $p->nama_produk }}</div>
+                                <div class="text-xs text-gray-500">
+                                    STOK: <span class="{{ $p->stok > 5 ? 'text-gray-400' : 'text-red-400' }}">{{ $p->stok }}</span> | Rp {{ number_format($p->harga, 0, ',', '.') }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Add -->
                         <button 
                             @click="tambahKeKeranjang({{ $p->id_produk }}, '{{ $p->nama_produk }}', {{ $p->harga }}, {{ $p->stok }})"
-                            class="bg-blue-500 text-white px-3 py-1 rounded">
-                            Tambah
+                            class="w-full sm:w-auto bg-gray-800 hover:bg-gray-700 text-emerald-500 border border-emerald-700 hover:border-emerald-500 px-3 py-2 text-xs font-bold uppercase transition-colors flex-shrink-0 mt-2 sm:mt-0">
+                            [ + ADD ]
                         </button>
                     </li>
                     @endforeach
@@ -27,53 +60,91 @@
             </div>
 
             <!-- Sisi Kanan: Keranjang & Pembayaran -->
-            <div class="bg-white p-4 rounded shadow">
-                <h3 class="font-bold mb-2">Keranjang Belanja</h3>
+            <div class="bg-gray-800 border border-gray-700 p-5 rounded-none flex flex-col h-full">
+                <h3 class="font-bold text-gray-400 mb-4 border-b border-gray-700 pb-2 uppercase text-sm">
+                    Keranjang Transaksi
+                </h3>
                 
-                <table class="w-full mb-4">
-                    <thead><tr><th class="text-left">Item</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr></thead>
-                    <tbody>
-                        <template x-for="(item, index) in keranjang" :key="index">
-                            <tr class="text-center">
-                                <td class="text-left" x-text="item.nama"></td>
-                                <td>
-                                    <input type="number" x-model.number="item.qty" @change="updateQty(index)" min="1" :max="item.stok_max" class="w-16 border rounded text-center">
-                                </td>
-                                <td x-text="item.subtotal"></td>
-                                <td><button @click="hapusItem(index)" class="text-red-500">Hapus</button></td>
+                <div class="flex-grow overflow-x-auto">
+                    <table class="w-full mb-4 text-sm">
+                        <thead>
+                            <tr class="text-left text-gray-500 border-b border-gray-700 text-xs">
+                                <th class="py-2 font-normal">ITEM</th>
+                                <th class="py-2 font-normal text-center">QTY</th>
+                                <th class="py-2 font-normal text-right">SUBTOTAL</th>
+                                <th class="py-2 font-normal text-right">AKSI</th>
                             </tr>
-                        </template>
-                    </tbody>
-                </table>
-
-                <hr class="my-4">
-                
-                <!-- Ringkasan Harga -->
-                <div class="text-right">
-                    <p>Total Harga: Rp <span x-text="total"></span></p>
-                    <p class="text-green-600">Diskon: Rp <span x-text="diskon"></span></p>
-                    <p class="text-red-600">Pajak (10%): Rp <span x-text="pajak"></span></p>
-                    <h2 class="text-xl font-bold mt-2">Grand Total: Rp <span x-text="grandTotal"></span></h2>
+                        </thead>
+                        <tbody>
+                            <!-- Keranjang Kosong -->
+                            <tr x-show="keranjang.length === 0">
+                                <td colspan="4" class="py-6 text-center text-gray-600 text-xs uppercase border-b border-dashed border-gray-700">
+                                    [ Menunggu Input... ]
+                                </td>
+                            </tr>
+                            
+                            <!-- Isi Keranjang -->
+                            <template x-for="(item, index) in keranjang" :key="index">
+                                <tr class="border-b border-gray-700 text-gray-300">
+                                    <td class="py-3" x-text="item.nama"></td>
+                                    <td class="py-3 text-center">
+                                        <input type="number" x-model.number="item.qty" @change="updateQty(index)" min="1" :max="item.stok_max" 
+                                            class="w-16 bg-gray-900 border border-gray-600 text-emerald-400 text-center p-1 rounded-none focus:outline-none focus:border-emerald-500 text-xs">
+                                    </td>
+                                    <td class="py-3 text-right" x-text="'Rp ' + item.subtotal.toLocaleString('id-ID')"></td>
+                                    <td class="py-3 text-right">
+                                        <button @click="hapusItem(index)" class="text-red-500 hover:text-red-400 text-xs uppercase font-bold">
+                                            [ DEL ]
+                                        </button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
                 </div>
 
-                <!-- Form Submit ke Laravel -->
-                <form action="{{ route('kasir.store') }}" method="POST" class="mt-4 text-right">
-                    @csrf
-                    <!-- Data JSON dan Total dikirim lewat input hidden -->
-                    <input type="hidden" name="keranjang" :value="JSON.stringify(keranjang)">
-                    <input type="hidden" name="total" :value="total">
-                    <input type="hidden" name="diskon" :value="diskon">
-                    <input type="hidden" name="pajak" :value="pajak">
-                    
-                    <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded text-lg font-bold w-full" :disabled="keranjang.length === 0">
-                        Bayar Sekarang
-                    </button>
-                </form>
+                <div class="mt-4 pt-4 border-t border-gray-700 text-sm">
+                    <!-- Ringkasan Harga -->
+                    <div class="space-y-1 text-right mb-6">
+                        <div class="text-gray-400 flex justify-between">
+                            <span>TOTAL_AWAL:</span> 
+                            <span x-text="'Rp ' + total.toLocaleString('id-ID')"></span>
+                        </div>
+                        <div class="text-emerald-500 flex justify-between">
+                            <span>DISCOUNT:</span> 
+                            <span x-text="'- Rp ' + diskon.toLocaleString('id-ID')"></span>
+                        </div>
+                        <div class="text-red-400 flex justify-between">
+                            <span>TAX (10%):</span> 
+                            <span x-text="'+ Rp ' + pajak.toLocaleString('id-ID')"></span>
+                        </div>
+                        <div class="border-t border-dashed border-gray-600 mt-2 pt-2 flex justify-between text-lg font-bold text-gray-100">
+                            <span>GRAND_TOTAL:</span> 
+                            <span x-text="'Rp ' + grandTotal.toLocaleString('id-ID')"></span>
+                        </div>
+                    </div>
+
+                    <!-- Form Submit -->
+                    <form action="{{ route('kasir.store') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="keranjang" :value="JSON.stringify(keranjang)">
+                        <input type="hidden" name="total" :value="total">
+                        <input type="hidden" name="diskon" :value="diskon">
+                        <input type="hidden" name="pajak" :value="pajak">
+                        
+                        <button type="submit" 
+                            class="w-full bg-emerald-800 text-gray-100 border border-emerald-600 py-3 uppercase font-bold tracking-widest disabled:opacity-50 disabled:cursor-not-allowed hover:bg-emerald-700 transition-colors" 
+                            :disabled="keranjang.length === 0">
+                            > KONFIRMASI PEMBAYARAN
+                        </button>
+                    </form>
+                </div>
             </div>
+            
         </div>
     </div>
 
-    <!-- Logika Alpine.js -->
+    <!-- Script Alpine.js bawaan kamu, tetap sama 100% logic-nya -->
     <script>
         function kasirApp() {
             return {
@@ -90,7 +161,7 @@
                             this.keranjang[index].qty++;
                             this.keranjang[index].subtotal = this.keranjang[index].qty * harga;
                         } else {
-                            alert('Stok tidak mencukupi!');
+                            alert('SYSTEM_ERR: STOK TIDAK MENCUKUPI');
                         }
                     } else {
                         this.keranjang.push({
@@ -103,7 +174,7 @@
                 updateQty(index) {
                     let item = this.keranjang[index];
                     if (item.qty > item.stok_max) {
-                        alert('Melebihi stok maksimal!');
+                        alert('SYSTEM_ERR: MELEBIHI STOK MAKSIMAL');
                         item.qty = item.stok_max;
                     }
                     item.subtotal = item.qty * item.harga;
@@ -116,10 +187,8 @@
                 },
 
                 hitungSemua() {
-                    // 1. Hitung Subtotal Utama
                     this.total = this.keranjang.reduce((sum, item) => sum + item.subtotal, 0);
 
-                    // 2. Logika Diskon Bertingkat (Contoh: > 200k diskon 10%, > 100k diskon 5%)
                     if (this.total >= 200000) {
                         this.diskon = this.total * 0.10;
                     } else if (this.total >= 100000) {
@@ -128,11 +197,8 @@
                         this.diskon = 0;
                     }
 
-                    // 3. Pajak 10% dari (Total - Diskon)
                     let hargaSetelahDiskon = this.total - this.diskon;
                     this.pajak = hargaSetelahDiskon * 0.10;
-
-                    // 4. Grand Total
                     this.grandTotal = hargaSetelahDiskon + this.pajak;
                 }
             }

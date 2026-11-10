@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nama_produk', 100);
             $table->decimal('harga', 10, 2);
             $table->integer('stok');
+            $table->string('gambar')->nullable();
             $table->timestamps();
         });
     }
