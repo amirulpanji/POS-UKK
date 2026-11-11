@@ -17,7 +17,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('produk', ProdukController::class);
     
     Route::get('kasir', [KasirController::class, 'index'])->name('kasir.index');
-    Route::post('kasir/simpan', [KasirController::class, 'store'])->name('kasir.store'); // Ubah get menjadi post
+    Route::post('kasir/simpan', [KasirController::class, 'store'])->name('kasir.store');
+    Route::get('/histori', [App\Http\Controllers\TransaksiController::class, 'histori'])->name('histori.index');
     
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

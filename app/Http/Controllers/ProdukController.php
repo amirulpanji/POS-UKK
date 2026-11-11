@@ -8,12 +8,25 @@ use Illuminate\Support\Facades\Storage;
 
 class ProdukController extends Controller
 {
+
+    /**
+    * Metode untuk menampilkan daftar produk.
+    *
+    * @return \Illuminate\View\View
+    */
     public function index()
     {
         $produk = Produk::all();
         return view('produk.index', compact('produk'));
     }
 
+
+    /**
+    * Metode untuk menyimpan data produk baru ke database.
+    *
+    * @param \Illuminate\Http\Request $request
+    * @return \Illuminate\Http\RedirectResponse
+    */
     public function store(Request $request)
     {
         $request->validate([
@@ -34,12 +47,25 @@ class ProdukController extends Controller
         return redirect()->route('produk.index')->with('success', 'PRODUK_SAVED_TO_DB');
     }
 
+    /**
+    * Metode untuk menampilkan form edit produk.
+    *
+    * @param int $id
+    * @return \Illuminate\View\View
+    */
     public function edit($id)
     {
         $produk = Produk::findOrFail($id);
         return view('produk.edit', compact('produk'));
     }
 
+    /**
+    * Metode untuk memperbarui data produk.
+    *
+    * @param \Illuminate\Http\Request $request
+    * @param int $id
+    * @return \Illuminate\Http\RedirectResponse
+    */
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -48,7 +74,7 @@ class ProdukController extends Controller
             'stok' => 'required|numeric',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
-        
+
         $produk = Produk::findOrFail($id);
 
         $data = $request->except(['_token', '_method']);
@@ -66,6 +92,12 @@ class ProdukController extends Controller
         return redirect()->route('produk.index')->with('success', 'Data produk berhasil diupdate!');
     }
 
+    /**
+    * Metode untuk menghapus data produk.
+    *
+    * @param int $id
+    * @return \Illuminate\Http\RedirectResponse
+    */
     public function destroy($id)
     {
         $produk = Produk::findOrFail($id);
