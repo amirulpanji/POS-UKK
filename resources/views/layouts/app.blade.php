@@ -4,60 +4,82 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>POS Aesthetic</title>
 
-    <title>Hasyim Net</title>
-
-    <!-- Tailwind CSS CDN (Pastikan Vite tetap jalan kalau kamu pakai Vite) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- Google Fonts (Mengganti font monospace dengan font Sans Serif yang bersih) -->
-   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Roboto', sans-serif; } </style>
+    <!-- Kombinasi Font: Inter (Teks Biasa) & Courier Prime (Judul Retro) -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-retro { font-family: 'Courier Prime', monospace; }
+        .bg-cream { background-color: #F8F5EE; }
+        .bg-paper { background-color: #FFFCF7; }
+        
+        /* Custom scrollbar estetik untuk menyesuaikan tema */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #D5D1C3; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #C4C0B2; }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased flex h-screen overflow-hidden">
+<body class="bg-cream text-gray-800 antialiased flex h-screen overflow-hidden">
 
-    <!-- Sidebar Kiri -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between flex-shrink-0">
+    <!-- Sidebar Minimalis -->
+    <aside class="w-60 bg-cream border-r border-[#E8E4D9] flex flex-col justify-between flex-shrink-0">
         <div>
-            <!-- Logo Area -->
-            <div class="h-16 flex items-center px-6 border-b border-slate-200">
-                <svg class="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                <h1 class="text-xl font-bold text-slate-800">Hasyim Net</h1>
+            <!-- Logo Area (Ikon Kubus 3D Retro) -->
+            <div class="h-16 flex items-center px-6 mt-4 text-gray-800">
+                <svg class="w-6 h-6 mr-2 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                </svg>
+                <h1 class="text-xl font-retro font-bold tracking-tight">POS_System</h1>
             </div>
 
             <!-- Navigasi -->
-            <nav class="p-4 space-y-1">
-                <!-- Sesuaikan nama route dengan yang ada di project kamu -->
-                <a href="{{ route('produk.index') }}" class="flex items-center px-4 py-2 text-sm font-medium text-slate-700 rounded-md hover:bg-slate-100 {{ request()->routeIs('produk.*') ? 'bg-green-50 text-green-700' : '' }}">
+            <nav class="p-4 space-y-2 mt-4">
+                <!-- Ikon Folder -->
+                <a href="{{ route('produk.index') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->routeIs('produk.*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
+                    <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
+                    </svg>
                     Data Produk
                 </a>
-                <!-- Anggap saja route kasir kamu bernama 'kasir.store' atau sesuaikan sendiri -->
-                <a href="{{ url('/kasir') }}" class="flex items-center px-4 py-2 text-sm font-medium text-slate-700 rounded-md hover:bg-slate-100 {{ request()->is('kasir*') ? 'bg-green-50 text-green-700' : '' }}">
+                
+                <!-- Ikon Shopping Bag -->
+                <a href="{{ url('/kasir') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->is('kasir*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
+                    <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
                     Mesin Kasir
                 </a>
-                <a href="{{ route('histori.index') }}" class="flex items-center px-4 py-2 text-sm font-medium text-slate-700 rounded-md hover:bg-slate-100 {{ request()->routeIs('histori.*') ? 'bg-green-50 text-green-700' : '' }}">
+                
+                <!-- Ikon Jam / Riwayat -->
+                <a href="{{ route('histori.index') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->routeIs('histori.*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
+                    <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
                     Histori Transaksi
                 </a>
             </nav>
         </div>
 
-        <!-- Logout Area -->
-        <div class="p-4 border-t border-slate-200">
+        <div class="p-4">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full flex items-center px-4 py-2 text-sm font-medium text-red-600 rounded-md hover:bg-red-50">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                <!-- Ikon Logout / Pintu Keluar -->
+                <button type="submit" class="w-full flex items-center px-3 py-2 text-sm text-red-500 hover:bg-red-50 hover:text-red-700 rounded transition-colors">
+                    <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
                     Keluar Sistem
                 </button>
             </form>
         </div>
     </aside>
 
-    <!-- Konten Utama Kanan -->
-    <main class="flex-1 overflow-y-auto p-8">
+    <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
         {{ $slot }}
     </main>
 
