@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>POS Aesthetic</title>
+    <title>HasyimNet Blackmarket</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -34,28 +34,29 @@
                 <svg class="w-6 h-6 mr-2 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
                 </svg>
-                <h1 class="text-xl font-retro font-bold tracking-tight">POS_System</h1>
+                <h1 class="text-xl font-retro font-bold tracking-tight">HasyimNet</h1>
             </div>
 
             <!-- Navigasi -->
             <nav class="p-4 space-y-2 mt-4">
-                <!-- Ikon Folder -->
+                <a href="{{ route('dashboard') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
+                    <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                    Dashboard
+                </a>
                 <a href="{{ route('produk.index') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->routeIs('produk.*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
                     <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
                     </svg>
                     Data Produk
                 </a>
-                
-                <!-- Ikon Shopping Bag -->
                 <a href="{{ url('/kasir') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->is('kasir*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
                     <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
                     </svg>
                     Mesin Kasir
                 </a>
-                
-                <!-- Ikon Jam / Riwayat -->
                 <a href="{{ route('histori.index') }}" class="flex items-center px-3 py-2 text-sm rounded hover:bg-[#EAE6D8] transition-colors {{ request()->routeIs('histori.*') ? 'bg-[#EAE6D8] font-semibold text-gray-900' : 'text-gray-600' }}">
                     <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -68,7 +69,6 @@
         <div class="p-4">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <!-- Ikon Logout / Pintu Keluar -->
                 <button type="submit" class="w-full flex items-center px-3 py-2 text-sm text-red-500 hover:bg-red-50 hover:text-red-700 rounded transition-colors">
                     <svg class="w-4 h-4 mr-2.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
