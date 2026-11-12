@@ -36,6 +36,17 @@
                         <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Item Name</label>
                         <input type="text" name="nama_produk" required class="w-full border border-[#D5D1C3] bg-cream rounded-sm p-2 text-sm focus:ring-gray-800 focus:border-gray-800">
                     </div>
+
+                    <!-- Dropdown Kategori Dinamis -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Category</label>
+                        <select name="kategori" required class="w-full border border-[#D5D1C3] bg-cream rounded-sm p-2 text-sm focus:ring-gray-800 focus:border-gray-800 font-retro">
+                            <option value="" disabled selected>-- Select Category --</option>
+                            @foreach($kategori as $kat)
+                                <option value="{{ $kat->nama_kategori }}">{{ $kat->nama_kategori }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                     
                     <div>
                         <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Price (Rp)</label>
@@ -83,7 +94,11 @@
                                         </div>
                                         <div>
                                             <div class="font-bold text-gray-800">{{ $p->nama_produk }}</div>
-                                            <div class="text-xs text-gray-500 font-retro mt-0.5">ID_{{ $p->id_produk }}</div>
+                                            <div class="flex items-center gap-2 mt-0.5">
+                                                <div class="text-xs text-gray-500 font-retro">ID_{{ $p->id_produk }}</div>
+                                                <!-- Badge Kategori Terpasang -->
+                                                <div class="px-1.5 py-0.5 text-[9px] font-retro bg-[#DCD8C8] text-gray-700 border border-[#D5D1C3] rounded-sm">{{ $p->kategori ?? 'Umum' }}</div>
+                                            </div>
                                         </div>
                                     </div>
                                 </td>

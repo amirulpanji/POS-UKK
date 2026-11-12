@@ -17,7 +17,8 @@ class ProdukController extends Controller
     public function index()
     {
         $produk = Produk::all();
-        return view('produk.index', compact('produk'));
+        $kategori = \App\Models\Kategori::all();
+        return view('produk.index', compact('produk', 'kategori'));
     }
 
 
@@ -56,7 +57,8 @@ class ProdukController extends Controller
     public function edit($id)
     {
         $produk = Produk::findOrFail($id);
-        return view('produk.edit', compact('produk'));
+        $kategori = \App\Models\Kategori::all();
+        return view('produk.edit', compact('produk', 'kategori'));
     }
 
     /**

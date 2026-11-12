@@ -39,6 +39,18 @@
                 <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Item Name</label>
                 <input type="text" name="nama_produk" value="{{ $produk->nama_produk }}" required class="w-full border border-[#D5D1C3] bg-cream rounded-sm p-2 text-sm focus:ring-gray-800 focus:border-gray-800">
             </div>
+
+            <!-- Dropdown Kategori Dinamis -->
+            <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Category</label>
+                <select name="kategori" required class="w-full border border-[#D5D1C3] bg-cream rounded-sm p-2 text-sm focus:ring-gray-800 focus:border-gray-800 font-retro">
+                    @foreach($kategori as $kat)
+                        <option value="{{ $kat->nama_kategori }}" {{ $produk->kategori == $kat->nama_kategori ? 'selected' : '' }}>
+                            {{ $kat->nama_kategori }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1 font-retro">Price (Rp)</label>

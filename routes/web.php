@@ -16,6 +16,7 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('produk', ProdukController::class);
+    Route::resource('kategori', \App\Http\Controllers\KategoriController::class);
     
     Route::get('kasir', [KasirController::class, 'index'])->name('kasir.index');
     Route::post('kasir/simpan', [KasirController::class, 'store'])->name('kasir.store');

@@ -22,7 +22,7 @@
                                 <div class="w-full h-full flex items-center justify-center text-[10px] text-gray-500 font-retro">img_not_found</div>
                             @endif
                             
-                            <!-- PERBAIKAN STOK: Dibuat ala "Sticker" dengan border hitam & shadow tajam agar selalu terbaca -->
+                            <!-- Sticker Label Stok -->
                             <div class="absolute top-3 right-3 px-2.5 py-1 text-[10px] font-retro font-bold bg-white border border-gray-800 rounded-sm shadow-[2px_2px_0px_rgba(31,41,55,1)] {{ $p->stok > 5 ? 'text-gray-800' : 'text-red-600' }}">
                                 STOK: {{ $p->stok }}
                             </div>
@@ -31,7 +31,14 @@
                         <div class="p-4 flex flex-col flex-1 justify-between">
                             <div class="mb-4">
                                 <div class="font-retro font-bold text-base text-gray-800 leading-tight mb-1 truncate">{{ $p->nama_produk }}</div>
-                                <div class="text-sm text-gray-500">Rp {{ number_format($p->harga, 0, ',', '.') }}</div>
+                                
+                                <!-- Tambahan Kategori di sini -->
+                                <div class="flex items-center justify-between mt-1.5">
+                                    <div class="text-sm text-gray-500">Rp {{ number_format($p->harga, 0, ',', '.') }}</div>
+                                    <div class="px-1.5 py-0.5 text-[9px] font-retro bg-[#DCD8C8] text-gray-700 border border-[#D5D1C3] rounded-sm">
+                                        {{ $p->kategori ?? 'Umum' }}
+                                    </div>
+                                </div>
                             </div>
                             
                             <button @click="tambahKeKeranjang({{ $p->id_produk }}, '{{ $p->nama_produk }}', {{ $p->harga }}, {{ $p->stok }}, '{{ $p->gambar ? asset('storage/' . $p->gambar) : '' }}')" 
@@ -117,7 +124,7 @@
                         <input type="hidden" name="diskon" :value="diskon">
                         
                         <button type="submit" :disabled="keranjang.length === 0" class="w-full bg-gray-800 hover:bg-black text-white font-retro font-bold py-3.5 rounded-md shadow-[3px_3px_0px_rgba(0,0,0,0.15)] active:shadow-none active:translate-y-[3px] transition-all text-sm disabled:opacity-50 disabled:cursor-not-allowed">
-                            ▶ EXECUTE PAYMENT
+                            ▶ SIMPAN TRANSAKSI
                         </button>
                     </form>
                 </div>
